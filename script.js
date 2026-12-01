@@ -1,4 +1,4 @@
-
+const TMDB_API_KEY = "e8a789824e977e43bbea83a08700aaae"
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 
@@ -63,3 +63,61 @@ searchForm.addEventListener("submit", function(event) {
         console.log("Error:", error);
     });
 });
+
+
+// Get the four featured movies from TMDB
+const featuredMovies = document.querySelectorAll(
+    "#shows .show-card[data-movie]"
+);
+
+featuredMovies.forEach(card => {
+    const movieName = card.dataset.movie;
+
+    fetch(
+        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(movieName)}`
+    )
+    .then(response => response.json())
+    .then(data => {
+        const movie = data.results[0];
+
+        if (!movie) {
+            return;
+        }
+
+        // Display the movie poster
+        const poster = card.querySelector(".movie-poster");
+
+        if (movie.poster_path) {
+            poster.innerHTML = `
+                <img
+                    src="https://image.tmdb.org/t/p/w500${movie.poster_path}"
+                    alt="${movie.title} poster"
+                >
+            `;
+        } else {
+            poster.textContent = "NO POSTER AVAILABLE";
+        }
+
+        // Display the movie rating
+        const rating = card.querySelector("[data-rating]");
+
+        if (rating) {
+            rating.textContent = movie.vote_average
+                ? "★ " + movie.vote_average.toFixed(1) + "/10"
+                : "Not rated";
+        }
+
+        // Display the release year
+        const year = card.querySelector("[data-year]");
+
+        if (year) {
+            year.textContent = movie.release_date
+                ? movie.release_date.substring(0, 4)
+                : "Year unavailable";
+        }
+    })
+    .catch(error => {
+        console.log("TMDB error:", error);
+    });
+});
+
