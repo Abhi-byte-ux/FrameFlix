@@ -444,3 +444,19 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+/* Movie ratings and release years */
+.rating {
+    display: inline-block;
+    color: #F5B942;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.release-year {
+    display: inline-block;
+    color: #A3A3A3;
+    font-size: 13px;
+    margin-left: 10px;
+}
