@@ -1,0 +1,122 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FrameFlix | Discover TV Shows</title>
+    <link rel="stylesheet" href="movie.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>FRAMEFLIX<span>.</span></h1>
+
+        <nav>
+            <a href="#home">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+
+            <a href="#shows">
+                <i class="fa-solid fa-compass"></i> Discover           
+            </a>
+        </nav>
+    </header>
+    <main>
+
+        <section id="home" class="hero">
+
+            <p class="hero-label">YOUR WORLD OF ENTERTAINMENT</p>
+
+            <h2>
+                Discover Stories.<br>
+                Find Your Next <span>Obsession.</span>
+            </h2>
+
+            <p class="hero-description">
+                Explore thousands of television shows.
+                Find something worth watching.
+            </p>
+            <form id="search-form">
+                <input type="text" id="search-input"
+                placeholder="Search TV shows..." required>
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section id="shows">
+            <div class="section-heading">
+        <div>
+            <p class="section-label">EXPLORE THE COLLECTION</p>
+            <h2>Featured Movies</h2>
+        </div>
+        <a href="#shows" class="view-all">View All</a>
+    </div>
+
+    <div class="show-grid">
+
+        <div class="show-card" data-movie="Avengers: Endgame">
+            <div class="show-poster movie-poster">
+                <span class="poster-tag">FEATURED</span>
+            </div>
+            <div class="show-info">
+                <h3>Avengers: Endgame</h3>
+                <p>Action · Adventure · Sci-Fi</p>
+            </div>
+        </div>
+
+        <div class="show-card" data-movie="Avatar">
+            <div class="show-poster movie-poster">
+                <span class="poster-tag">POPULAR</span>
+            </div>
+            <div class="show-info">
+                <h3>Avatar</h3>
+                <p>Sci-Fi · Adventure · Fantasy</p>
+            </div>
+        </div>
+
+        <div class="show-card" data-movie="Spider-Man: No Way Home">
+            <div class="show-poster movie-poster">
+                <span class="poster-tag">TRENDING</span>
+            </div>
+            <div class="show-info">
+                <h3>Spider-Man: No Way Home</h3>
+                <p>Action · Adventure · Fantasy</p>
+            </div>
+        </div>
+
+        <div class="show-card" data-movie="Interstellar">
+            <div class="show-poster movie-poster">
+                <span class="poster-tag">EDITOR'S PICK</span>
+            </div>
+            <div class="show-info">
+                <h3>Interstellar</h3>
+                <p>Sci-Fi · Drama · Adventure</p>
+            </div>
+        </div>
+
+    </div>
+            
+        </section>
+
+        <section id="results">
+            <div class="section-heading">
+                <div>
+            <p class="section-label">YOUR SEARCH RESULTS</p>
+            <h2>Search Results</h2>
+            </div>
+            </div>
+
+            <div class="show-grid" id="results-grid"></div>
+
+        </section>
+    </main>
+    
+    <footer>
+        <p>FrameFlix | Discover something worth watching.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
