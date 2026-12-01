@@ -76,15 +76,24 @@ featuredMovies.forEach(card => {
     fetch(
         `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(movieName)}`
     )
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("TMDB request failed");
+        }
+
+        return response.json();
+    })
     .then(data => {
-        const movie = data.results[0];
+        const movie = data.results.find(result =>
+            result.title.toLowerCase() === movieName.toLowerCase()
+        ) || data.results[0];
 
         if (!movie) {
+            console.log("Movie not found:", movieName);
             return;
         }
 
-        // Display the movie poster
+        // Display movie poster
         const poster = card.querySelector(".movie-poster");
 
         if (movie.poster_path) {
@@ -98,7 +107,7 @@ featuredMovies.forEach(card => {
             poster.textContent = "NO POSTER AVAILABLE";
         }
 
-        // Display the movie rating
+        // Display movie rating
         const rating = card.querySelector("[data-rating]");
 
         if (rating) {
@@ -107,7 +116,7 @@ featuredMovies.forEach(card => {
                 : "Not rated";
         }
 
-        // Display the release year
+        // Display release year
         const year = card.querySelector("[data-year]");
 
         if (year) {
